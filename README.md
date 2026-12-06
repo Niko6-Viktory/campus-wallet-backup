@@ -1,9 +1,9 @@
 # Campus Wallet: File Backup and Recovery (Endterm pre-defense)
 
-**Course:** CSS4004 Distributed and Cloud Computing
-**Author:** Amangeldinova Nessibeli Viktorovna, group: 1.
-**Professor:** KAZI GOLAM RABBANI
-**Repository scope:** first checkpoint only (upload, catalogue, backup with verification, loss, restore).
+- Course: CSS4004 Distributed and Cloud Computing
+- Author: Amangeldinova Nessibeli Viktorovna, group: ...
+- Professor: Kazi Golam Rabbani
+- Scope: first checkpoint only (upload, catalogue, backup with verification, loss, restore).
 Wallet transfers, the three-node database and Raft experiments belong to the final project and are not part of this checkpoint.
 
 ## What the system does

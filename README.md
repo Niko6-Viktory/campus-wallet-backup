@@ -133,3 +133,87 @@ Persistent Docker volumes are not backups. The three database containers on one 
 - You must understand and be able to modify every part of the submitted code.
 
 The source is syntax-checked reference code. Each student must run their own integration, recovery, failure, and deployment tests and submit actual results.
+
+## Windows (PowerShell) endterm walkthrough
+
+Tested on Windows 11, Docker Desktop (WSL2), Python 3.12, AWS CLI v2.
+
+### 1. Configuration
+
+```powershell
+Copy-Item .env.example .env
+# edit .env: set a unique RUN_ID, ADMIN_TOKEN, S3_BUCKET and a MinIO password. Never commit .env.
+Get-Content .env | ForEach-Object { if ($_ -match '^\s*([^#=\s]+)\s*=(.*)$') { Set-Item "env:$($matches[1])" $matches[2].Trim() } }
+$env:AWS_DEFAULT_REGION = "us-east-1"
+```
+
+### 2. MinIO and bucket (A1)
+
+```powershell
+docker compose up -d minio
+aws s3api create-bucket --bucket $env:S3_BUCKET --endpoint-url http://localhost:9000
+aws s3api put-bucket-versioning --bucket $env:S3_BUCKET --endpoint-url http://localhost:9000 --versioning-configuration Status=Enabled
+```
+
+The bucket is private (no public policy). Objects are only reachable with credentials.
+
+### 3. Database, API and worker (A2)
+
+First start only: the new YugabyteDB volume is owned by root, but the image runs as uid 10001, so the container
+crash-loops with `Permission denied: /home/yugabyte/yb_data/conf`. Fix the owner once:
+
+```powershell
+docker compose up --no-start yb1
+docker compose run --rm --no-deps --user root --entrypoint chown yb1 -R 10001:100 /home/yugabyte/yb_data
+```
+
+Then start the stack:
+
+```powershell
+docker compose up -d yb1
+do { Start-Sleep -Seconds 5; docker compose exec -T yb1 postgres/bin/pg_isready -U yugabyte -h yb1 } until ($LASTEXITCODE -eq 0)
+docker compose up --build -d api backup-worker-1
+curl.exe http://localhost:8000/health
+```
+
+### 4. Upload, backup, loss and restore (A3, A4)
+
+```powershell
+"Campus recovery evidence for $env:RUN_ID`n" | Set-Content sample.txt -NoNewline -Encoding ascii
+Get-FileHash sample.txt -Algorithm SHA256
+$resp = curl.exe -s -X POST "http://localhost:8000/files?owner_name=student-a" -H "X-Admin-Token: $env:ADMIN_TOKEN" -F "file=@sample.txt"
+$env:FILE_ID = ($resp | ConvertFrom-Json).file_id
+curl.exe -s "http://localhost:8000/files/$env:FILE_ID"     # BACKED_UP + backup job VERIFIED
+
+$env:ORIGINAL_KEY = aws s3api list-objects-v2 --bucket $env:S3_BUCKET --endpoint-url http://localhost:9000 --prefix "originals/$env:RUN_ID/$env:FILE_ID/" --query 'Contents[0].Key' --output text
+docker compose exec -T api python scripts/simulate_loss.py $env:ORIGINAL_KEY
+aws s3api head-object --bucket $env:S3_BUCKET --key $env:ORIGINAL_KEY --endpoint-url http://localhost:9000   # expected: 404
+
+curl.exe -s -X POST "http://localhost:8000/files/$env:FILE_ID/restore" -H "X-Admin-Token: $env:ADMIN_TOKEN"
+curl.exe -s -L "http://localhost:8000/files/$env:FILE_ID/download/restored" -o restored-copy.txt
+Get-FileHash sample.txt, restored-copy.txt -Algorithm SHA256
+fc.exe /b sample.txt restored-copy.txt                      # no differences
+```
+
+### 5. Test (A5)
+
+```powershell
+docker compose exec -T api pytest -q tests/test_integration.py::test_upload_backup_loss_and_restore
+```
+
+Result recorded in `evidence/`: `1 passed`.
+
+### S3 key layout
+
+| Prefix | Content |
+|---|---|
+| `originals/<RUN_ID>/<file_id>/<name>` | uploaded original |
+| `backups/<RUN_ID>/<file_id>/<name>` | verified backup copy |
+| `restored/<RUN_ID>/<file_id>/<name>` | copy restored from backup |
+
+### Known limitations (endterm scope)
+
+- One database node and one worker; no Raft failure experiments yet.
+- Backup and original live in the same MinIO instance and bucket, so this does not protect against loss of the whole storage node.
+- No malware scanning, quotas or encryption at rest.
+- Wallet transfers and receipts belong to the final project and are not part of this checkpoint.

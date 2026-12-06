@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+data/
+*.log
+sample.txt
+backup-copy.txt
+restored-copy.txt

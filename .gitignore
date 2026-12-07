@@ -8,3 +8,5 @@ data/
 sample.txt
 backup-copy.txt
 restored-copy.txt
+~$*
+.idea/

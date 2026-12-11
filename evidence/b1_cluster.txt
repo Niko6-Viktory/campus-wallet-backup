@@ -1,0 +1,52 @@
+﻿=== B1 CLUSTER 2026-12-11 19:04:24 +05:00 ===
+NAME                             IMAGE                                           COMMAND                  SERVICE           CREATED             STATUS                       PORTS
+campuswallet-api-1               campuswallet-api                                "uvicorn app.main:apтАж"   api               29 hours ago        Up About an hour (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+campuswallet-backup-worker-1-1   campuswallet-backup-worker-1                    "python -m app.worker"   backup-worker-1   29 hours ago        Up About an hour             8000/tcp
+campuswallet-minio-1             coollabsio/minio:RELEASE.2025-10-15T17-29-55Z   "/usr/bin/docker-entтАж"   minio             4 days ago          Up About an hour             0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+campuswallet-yb1-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/yтАж"   yb1               4 days ago          Up About an hour             0.0.0.0:5433->5433/tcp, [::]:5433->5433/tcp, 0.0.0.0:15433->15433/tcp, [::]:15433->15433/tcp
+campuswallet-yb2-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/yтАж"   yb2               About an hour ago   Up 53 minutes                5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
+campuswallet-yb3-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/yтАж"   yb3               About an hour ago   Up 53 minutes                5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
+ host | port | node_type | cloud  |   region    | zone  
+------+------+-----------+--------+-------------+-------
+ yb1  | 5433 | primary   | cloud1 | datacenter1 | rack1
+ yb2  | 5433 | primary   | cloud1 | datacenter1 | rack1
+ yb3  | 5433 | primary   | cloud1 | datacenter1 | rack1
+(3 rows)
+
+
+/ Fetching status...
+- Fetching status...
+\ Fetching status...
+| Fetching status...
+/ Fetching status...
+[2K
++-----------------------------------------------------------------------------------------+
+|                                        yugabyted                                        |
++-----------------------------------------------------------------------------------------+
+| Status     : Running.                                                                   |
+| YSQL Status: Ready                                                                      |
+| Replication Factor: 3                                                                          |
+| YugabyteDB UI: http://yb1:15433                                                           |
+| JDBC       : jdbc:postgresql://yb1:5433/yugabyte?user=yugabyte&password=yugabyte        |
+| YSQL       : bin/ysqlsh -h yb1  -U yugabyte -d yugabyte                                 |
+| YCQL       : bin/ycqlsh yb1 9042 -u cassandra                                           |
+| Data Dir   : /home/yugabyte/yb_data/data                                                |
+| Log Dir    : /home/yugabyte/yb_data/logs                                                |
+| Universe UUID: 597564d7-c216-43ea-9a27-961eadefbe7d                                       |
++-----------------------------------------------------------------------------------------+
+NOTE: yb2/yb3 first failed with PermissionError on /home/yugabyte/yb_data (new volumes owned by root). Fixed with chown -R 10001:100 on campuswallet_yb2-data and campuswallet_yb3-data, matching yb1.
+=== AFTER RECONFIG ===
+NAME                             IMAGE                                           COMMAND                  SERVICE           CREATED             STATUS                   PORTS
+campuswallet-api-1               campuswallet-api                                "uvicorn app.main:apтАж"   api               2 minutes ago       Up 2 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+campuswallet-backup-worker-1-1   campuswallet-backup-worker-1                    "python -m app.worker"   backup-worker-1   2 minutes ago       Up 2 minutes             8000/tcp
+campuswallet-backup-worker-2-1   campuswallet-backup-worker-2                    "python -m app.worker"   backup-worker-2   2 minutes ago       Up 2 minutes             8000/tcp
+campuswallet-minio-1             coollabsio/minio:RELEASE.2025-10-15T17-29-55Z   "/usr/bin/docker-entтАж"   minio             4 days ago          Up About an hour         0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+campuswallet-yb1-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/yтАж"   yb1               4 days ago          Up About an hour         0.0.0.0:5433->5433/tcp, [::]:5433->5433/tcp, 0.0.0.0:15433->15433/tcp, [::]:15433->15433/tcp
+campuswallet-yb2-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/yтАж"   yb2               About an hour ago   Up 57 minutes            5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
+campuswallet-yb3-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/yтАж"   yb3               About an hour ago   Up 57 minutes            5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
+{"status":"ok","run_id":"CWFB-NESSIBELI-RUN01"}
+ files_after_b1 
+----------------
+             11
+(1 row)
+

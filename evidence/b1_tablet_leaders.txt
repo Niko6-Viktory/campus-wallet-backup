@@ -1,0 +1,16 @@
+﻿=== TABLET LEADERS (before failure tests) 2026-12-11 19:21:43 +05:00 ===
+== files
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+2a62b239f0704e56b3109a44bbc40255 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	d08a44d026e647b787a4cec450d61a26
+== backup_jobs
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+be4df7456d0646c7bacc5c611503d057 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	d08a44d026e647b787a4cec450d61a26
+== accounts
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+5551c295edcc4e69b4385223d895fab1 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	d08a44d026e647b787a4cec450d61a26
+== transfers
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+37198258b0a84f94975f6e8d6c63d499 	hash_split: [0x0000, 0xFFFF]                             	yb2:9100        	cfef5b25daed495981f41ceab2bd0d1e
+== ledger_entries
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+1a6cd454d3844f3e8de8405096d0f65f 	hash_split: [0x0000, 0xFFFF]                             	yb2:9100        	cfef5b25daed495981f41ceab2bd0d1e

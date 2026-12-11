@@ -1,0 +1,12 @@
+﻿=== B3 IDEMPOTENT REPLAY 2026-12-11 19:58:39 +05:00 ===
+key=pay-CWFB-NESSIBELI-RUN01-001
+first_transfer_id=b0e412d8-9493-413f-9a87-e52333ad527a replay_transfer_id=b0e412d8-9493-413f-9a87-e52333ad527a same=True
+
+account_id                           owner_name                       balance
+----------                           ----------                       -------
+5f5ba288-b30b-4edd-9815-8980ad151a2e Nessibeli-A-CWFB-NESSIBELI-RUN01 975.00 
+25b9da0c-86ca-45ba-9671-3cef96c481ff Nessibeli-B-CWFB-NESSIBELI-RUN01 125.00 
+
+
+
+ledger_entries_for_transfer=2

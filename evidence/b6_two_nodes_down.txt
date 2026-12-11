@@ -1,0 +1,23 @@
+﻿=== B6 two nodes down 2026-12-11 22:45:04 +05:00 ===
+22:45:06 yb2 and yb3 STOPPED
+22:45:34 attempt 1 -> HTTP 500 : Internal Server Error
+22:45:42 attempt 2 -> HTTP 500 : Internal Server Error
+22:45:50 attempt 3 -> HTTP 500 : Internal Server Error
+22:45:58 health with 2 nodes down = 503
+22:45:59 yb2, yb3 STARTED
+22:46:08 servers=3
+22:46:11 cluster back to 3 nodes
+--- Reconciliation after 120s ---
+             owner_name              | balance 
+-------------------------------------+---------
+ Nessibeli-A-CWFB-NESSIBELI-RUN01    |  275.00
+ Nessibeli-B-CWFB-NESSIBELI-RUN01    |  905.00
+ Nessibeli-RACE-CWFB-NESSIBELI-RUN01 |   20.00
+(3 rows)
+
+ stray_transfers 
+-----------------
+               0
+(1 row)
+
+Idle = 1

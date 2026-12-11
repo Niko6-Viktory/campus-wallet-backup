@@ -1,0 +1,14 @@
+﻿=== B4 RECEIPT HASHES 2026-12-11 20:22:14 +05:00 ===
+transfer_id=b0e412d8-9493-413f-9a87-e52333ad527a file_id=5e069df4-e5cb-4a44-8a09-78090856ce00
+
+
+Hash : BA36516B4E9FD9A351ED04C31DFAADA1D0DF243C826BF020AE270B305D94E18F
+Path : D:\CampusWallet\evidence\receipts\receipt-original.json
+
+Hash : BA36516B4E9FD9A351ED04C31DFAADA1D0DF243C826BF020AE270B305D94E18F
+Path : D:\CampusWallet\evidence\receipts\receipt-backup.json
+
+
+
+
+api_sha256=ba36516b4e9fd9a351ed04c31dfaada1d0df243c826bf020ae270b305d94e18f

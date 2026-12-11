@@ -1,0 +1,19 @@
+{
+  "amount": "25.00",
+  "from_account": "5f5ba288-b30b-4edd-9815-8980ad151a2e",
+  "ledger": [
+    {
+      "account_id": "25b9da0c-86ca-45ba-9671-3cef96c481ff",
+      "amount": "25.00",
+      "direction": "CREDIT"
+    },
+    {
+      "account_id": "5f5ba288-b30b-4edd-9815-8980ad151a2e",
+      "amount": "25.00",
+      "direction": "DEBIT"
+    }
+  ],
+  "run_id": "CWFB-NESSIBELI-RUN01",
+  "to_account": "25b9da0c-86ca-45ba-9671-3cef96c481ff",
+  "transfer_id": "b0e412d8-9493-413f-9a87-e52333ad527a"
+}

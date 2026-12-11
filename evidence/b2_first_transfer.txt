@@ -1,0 +1,36 @@
+﻿=== B2 2026-12-11 19:52:38 +05:00 ===
+transfer_id=b0e412d8-9493-413f-9a87-e52333ad527a sender=5f5ba288-b30b-4edd-9815-8980ad151a2e receiver=25b9da0c-86ca-45ba-9671-3cef96c481ff key=pay-CWFB-NESSIBELI-RUN01-001
+            owner_name            | balance 
+----------------------------------+---------
+ Nessibeli-A-CWFB-NESSIBELI-RUN01 |  975.00
+ Nessibeli-B-CWFB-NESSIBELI-RUN01 |  125.00
+(2 rows)
+
+
+entry_id                             account_id                           direction amount
+--------                             ----------                           --------- ------
+40f05e18-037b-48ed-8c13-79475f250ca3 25b9da0c-86ca-45ba-9671-3cef96c481ff CREDIT    25.00 
+6098c7ff-c349-466a-ae57-c49c6f2b44ea 5f5ba288-b30b-4edd-9815-8980ad151a2e DEBIT     25.00 
+
+
+
+{
+    "transfer_id":  "b0e412d8-9493-413f-9a87-e52333ad527a",
+    "run_id":  "CWFB-NESSIBELI-RUN01",
+    "idempotency_key":  "pay-CWFB-NESSIBELI-RUN01-001",
+    "from_account":  "5f5ba288-b30b-4edd-9815-8980ad151a2e",
+    "to_account":  "25b9da0c-86ca-45ba-9671-3cef96c481ff",
+    "amount":  "25.00",
+    "status":  "RECEIPT_READY",
+    "receipt":  {
+                    "file_id":  "5e069df4-e5cb-4a44-8a09-78090856ce00",
+                    "run_id":  "CWFB-NESSIBELI-RUN01",
+                    "owner_name":  "wallet-service",
+                    "original_name":  "receipt-b0e412d8-9493-413f-9a87-e52333ad527a.json",
+                    "file_kind":  "RECEIPT",
+                    "transfer_id":  "b0e412d8-9493-413f-9a87-e52333ad527a",
+                    "sha256":  "ba36516b4e9fd9a351ed04c31dfaada1d0df243c826bf020ae270b305d94e18f",
+                    "size_bytes":  499,
+                    "status":  "BACKED_UP"
+                }
+}

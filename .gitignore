@@ -10,3 +10,8 @@ backup-copy.txt
 restored-copy.txt
 ~$*
 .idea/
+
+demo.txt
+restored-demo.txt
+test*.txt
+restored-test*.txt

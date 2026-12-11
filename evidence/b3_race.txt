@@ -1,0 +1,9 @@
+﻿=== B3 RACE 2026-12-11 20:10:47 +05:00 ===
+account=Nessibeli-RACE-CWFB-NESSIBELI-RUN01 start=100.00, two parallel transfers of 80.00 (keys race-CWFB-NESSIBELI-RUN01-001, race-CWFB-NESSIBELI-RUN01-002)
+job1: OK 201 transfer_id=bb2419e9-a333-4b99-9b39-c6b34b4e2ef8
+job2: FAIL status=409 body={"detail":"Insufficient balance"}
+             owner_name              | balance 
+-------------------------------------+---------
+ Nessibeli-RACE-CWFB-NESSIBELI-RUN01 |   20.00
+(1 row)
+

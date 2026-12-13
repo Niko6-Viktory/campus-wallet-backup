@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from decimal import Decimal
 
 import psycopg
-from fastapi import FastAPI, File, Header, HTTPException, UploadFile
+from fastapi import FastAPI, File, Header, HTTPException, Response, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -103,8 +103,10 @@ def list_accounts():
                  "balance": money(r["balance"])} for r in cur.fetchall()]
 
 @app.post("/transfers", status_code=201)
-def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-Key"),
+def transfer(body: TransferIn, response: Response,
+             idempotency_key: str = Header(alias="Idempotency-Key"),
              x_admin_token: str | None = Header(default=None)):
+
     require_admin(x_admin_token)
     if body.from_account == body.to_account:
         raise HTTPException(422, "Sender and receiver must be different")
@@ -116,6 +118,7 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
                     (settings.run_id, idempotency_key))
         existing = cur.fetchone()
         if existing:
+            response.status_code = 200
             cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
             return public_transfer(existing, cur.fetchone())
 
@@ -161,6 +164,7 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
             cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
                         (settings.run_id, idempotency_key))
             existing = cur.fetchone()
+            response.status_code = 200
             cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
             return public_transfer(existing, cur.fetchone())
         return get_transfer_with_receipt(transfer_id)

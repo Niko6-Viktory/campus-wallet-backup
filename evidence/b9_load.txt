@@ -1,0 +1,15 @@
+﻿=== B9 LOAD 2026-12-15 (3 nodes, RF3, one host) ===
+concurrency=1  : {'requests': 50, 'concurrency': 1, 'seconds': 26.43, 'requests_per_second': 1.89, 'median_ms': 430.49, 'p95_ms': 737.62, 'errors': 0}
+concurrency=5  : {'requests': 50, 'concurrency': 5, 'seconds': 10.85, 'requests_per_second': 4.61, 'median_ms': 745.45, 'p95_ms': 3866.94, 'errors': 0}
+concurrency=10 : {'requests': 50, 'concurrency': 10, 'seconds': 6.5, 'requests_per_second': 7.69, 'median_ms': 1069.81, 'p95_ms': 2663.23, 'errors': 0}
+balances after: A=125.00 B=1055.00 RACE=20.00
+docker 29.1.5
+
+Name                                 NumberOfLogicalProcessors
+----                                 -------------------------
+12th Gen Intel(R) Core(TM) i5-12450H                        12
+
+
+
+RAM GB: 7.7
+all 3 YugabyteDB nodes run on one host

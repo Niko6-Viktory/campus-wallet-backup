@@ -1,4 +1,4 @@
-﻿Student name / student ID: [ПОЛНОЕ ИМЯ] / [STUDENT ID]
+﻿Student name / student ID: Amangeldinova Nessibeli Viktorovna, group 1 / S23069925
 
 RUN_ID: CWFB-NESSIBELI-RUN01
 

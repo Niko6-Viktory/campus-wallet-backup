@@ -1,0 +1,24 @@
+﻿Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID 	Followers
+61caa5b88cda4158968d04efadf1fb38 	hash_split: [0x0000, 0xFFFF]                             	yb2:9100        	48f56da642ff417d9c92a41e7b5737a3 	yb3:9100,yb1:9100
+=== SMOKE 2026-12-15 15:22:05 +05:00 ===
+{
+    "transfer_id":  "5673e397-c3d1-447c-8e4c-e7053b71d511",
+    "run_id":  "CWFB-NESSIBELI-RUN01",
+    "idempotency_key":  "smoke-CWFB-NESSIBELI-RUN01-001",
+    "from_account":  "8fea055d-acd0-4525-9cd5-bd6429c2302e",
+    "to_account":  "a9b2b43b-6b3f-470d-9a87-b18cd93448f7",
+    "amount":  "25.00",
+    "status":  "RECEIPT_READY",
+    "receipt":  {
+                    "file_id":  "f86c2d2f-9e29-47aa-9cb4-24985ecc75cd",
+                    "run_id":  "CWFB-NESSIBELI-RUN01",
+                    "owner_name":  "wallet-service",
+                    "original_name":  "receipt-5673e397-c3d1-447c-8e4c-e7053b71d511.json",
+                    "file_kind":  "RECEIPT",
+                    "transfer_id":  "5673e397-c3d1-447c-8e4c-e7053b71d511",
+                    "sha256":  "06bc694bd8a3e28c0d9ecb3255ffb2f214c4961764c407a4c81636c7ae997b87",
+                    "size_bytes":  499,
+                    "status":  "BACKED_UP"
+                }
+}
+restore: status=RESTORED sha256=06bc694bd8a3e28c0d9ecb3255ffb2f214c4961764c407a4c81636c7ae997b87

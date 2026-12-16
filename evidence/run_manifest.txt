@@ -1,11 +1,11 @@
-﻿Student name / student ID: Amangeldinova Nessibeli Viktorovna, group 1 / S23069925
+Student name / student ID: Amangeldinova Nessibeli Viktorovna, group 1 / S23069925
 
 RUN_ID: CWFB-NESSIBELI-RUN01
 
 Git repository: https://github.com/Niko6-Viktory/campus-wallet-backup
 
-Final commit hash: 317d627e89f4b805e0ef0eb5af72724d7ebaec9f (tag final-release; code deployed from a clean clone in B8)
-Evidence commits after the tag do not change code; HEAD when this manifest was written: e84b8155c9c4ea4d8cb7572f2728be5e91d18c1d
+Final commit hash: 317d627e89f4b805e0ef0eb5af72724d7ebaec9f (final code; deployed from a clean clone in B8)
+Tag final-release: points to the documentation commit on top of 317d627 that adds the final README, this manifest, b8/b9 evidence, the B9 graph, the final report and slides. It changes no code: git diff 317d627 final-release -- app scripts tests Dockerfile docker-compose.yml requirements.txt .env.example is empty. The old tag position is kept as tag final-code-b8.
 
 Endterm tag: endterm (also endterm-pre-defense)
 
@@ -20,20 +20,20 @@ S3 bucket name: cw-nessibeli-run01
 
 Test start/end time with timezone: 2026-12-11 18:00 +05:00 (B1) to 2026-12-15 15:36 +05:00 (B9)
 
-Integration test result: tests/test_integration.py first run 5 passed, 1 failed (idempotent replay returned 201, expected 200). Fixed in app/main.py (commit 6a589f0). Rerun: 6 passed. Raw output: evidence/b7_reconciliation_and_tests.txt. Ledger pair check: 0 broken transfers; sum of balances is invariant under transfers (pytest fixtures add new accounts).
+Integration test result: tests/test_integration.py first run 5 passed, 1 failed (idempotent replay returned 201, expected 200). Fixed in app/main.py (commit 6a589f0): transfer() now sets HTTP 200 when an Idempotency-Key is replayed; this is the only change from the reference code. Rerun: 6 passed. Raw output: evidence/b7_reconciliation_and_tests.txt. Ledger pair check: 0 broken transfers; sum of balances is invariant under transfers (pytest fixtures add new accounts).
 
-Worker-recovery test result: WORKER_DELAY_SECONDS=10, LEASE_SECONDS=15. worker-2 held the job (RUNNING, attempts=1) and was stopped; after the lease expired worker-1 took over (attempts=2) and the job reached VERIFIED. Raw output: evidence/b5_worker_crash.txt.
+Worker-recovery test result: WORKER_DELAY_SECONDS=10, LEASE_SECONDS=15. worker-2 claimed the job first, so the roles of the two workers are swapped compared with the lab text. worker-2 held the job (RUNNING, attempts=1) and was stopped; after the lease expired worker-1 took over (attempts=2) and the job reached VERIFIED. Raw output: evidence/b5_worker_crash.txt.
 
 DB-node failure test result:
 - yb2 stopped under load (600 requests, concurrency 5): 0 errors, balances reconciled (sum 1200.00 before and after), median 7849 ms, p95 8344 ms; accounts tablet leader moved to yb1. Same 50-request load on a healthy cluster: median 582 ms; with yb2 down: median 8081 ms, p95 21079 ms, 0 errors. Cause of the slowdown not isolated.
 - yb2 and yb3 stopped: 3 transfer attempts returned HTTP 500 and none was written (stray_transfers=0); /health returned 503; balances unchanged after recovery.
 Raw output: evidence/b6_*.txt.
 
-Load-test result summary (50 requests each, amount 1.00, 3 nodes RF3, one host; 0 errors):
+Load-test result summary (50 requests each, amount 1.00, unique idempotency keys, 3 nodes RF3, one host; 0 errors):
 - concurrency 1: 1.89 req/s, median 430.49 ms, p95 737.62 ms
 - concurrency 5: 4.61 req/s, median 745.45 ms, p95 3866.94 ms
 - concurrency 10: 7.69 req/s, median 1069.81 ms, p95 2663.23 ms
-Balances after: A=125.00, B=1055.00, RACE=20.00. Raw output: evidence/b9_load.txt.
+Balances after: A=125.00, B=1055.00, RACE=20.00 (sum still 1200.00). Raw output: evidence/b9_load.txt; graph: evidence/b9_load.png.
 
 Known limitations:
 - All three YugabyteDB nodes share one host; this does not tolerate host loss.

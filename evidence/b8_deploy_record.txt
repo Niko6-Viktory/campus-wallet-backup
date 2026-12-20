@@ -1,39 +1,14 @@
-﻿=== B8 deployment record 12/20/2026 17:39:12 ===
+﻿=== B8 deployment record 12/20/2026 17:59:27 ===
 317d627e89f4b805e0ef0eb5af72724d7ebaec9f
-NAME                       IMAGE                               COMMAND                  SERVICE   CREATED      STATUS              PORTS
-campuswallet-clean-yb2-1   yugabytedb/yugabyte:2026.1.3.2-b1   "/sbin/tini -- bin/yтАж"   yb2       5 days ago   Up About a minute   5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
-campuswallet-clean-yb3-1   yugabytedb/yugabyte:2026.1.3.2-b1   "/sbin/tini -- bin/yтАж"   yb3       5 days ago   Up About a minute   5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
+NAME                                   IMAGE                                           COMMAND                  SERVICE           CREATED              STATUS                        PORTS
+campuswallet-clean-api-1               campuswallet-clean-api                          "uvicorn app.main:apтАж"   api               About a minute ago   Up About a minute (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+campuswallet-clean-backup-worker-1-1   campuswallet-clean-backup-worker-1              "python -m app.worker"   backup-worker-1   About a minute ago   Up About a minute             8000/tcp
+campuswallet-clean-backup-worker-2-1   campuswallet-clean-backup-worker-2              "python -m app.worker"   backup-worker-2   About a minute ago   Up About a minute             8000/tcp
+campuswallet-clean-minio-1             coollabsio/minio:RELEASE.2025-10-15T17-29-55Z   "/usr/bin/docker-entтАж"   minio             2 minutes ago        Up About a minute             0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+campuswallet-clean-yb1-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/yтАж"   yb1               2 minutes ago        Up About a minute             0.0.0.0:5433->5433/tcp, [::]:5433->5433/tcp, 0.0.0.0:15433->15433/tcp, [::]:15433->15433/tcp
+campuswallet-clean-yb2-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/yтАж"   yb2               2 minutes ago        Up About a minute             5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
+campuswallet-clean-yb3-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/yтАж"   yb3               2 minutes ago        Up About a minute             5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
 {"status":"ok","run_id":"CWFB-NESSIBELI-RUN01"}
-backup-worker-1-1  |   File "/service/app/db.py", line 7, in connect
-backup-worker-1-1  |     return psycopg.connect(settings.database_url, row_factory=dict_row)
-backup-worker-1-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-backup-worker-1-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 125, in connect
-backup-worker-1-1  |     raise type(last_ex)("\n".join(lines)).with_traceback(None)
-backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.20.0.3", port 5433 failed: Connection refused
-backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
-backup-worker-1-1  | Multiple connection attempts failed. All failures were:
-backup-worker-1-1  | - host: 'yb1', port: '5433', hostaddr: '172.20.0.5': connection failed: connection to server at "172.20.0.5", port 5433 failed: Connection refused
-backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
-backup-worker-1-1  | - host: 'yb2', port: '5433', hostaddr: '172.20.0.2': connection failed: connection to server at "172.20.0.2", port 5433 failed: Connection refused
-backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
-backup-worker-1-1  | - host: 'yb3', port: '5433', hostaddr: '172.20.0.3': connection failed: connection to server at "172.20.0.3", port 5433 failed: Connection refused
-backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
-backup-worker-1-1  | 2026-12-15 10:22:40,349 INFO starting worker=worker-1 run=CWFB-NESSIBELI-RUN01
-api-1              | INFO:     127.0.0.1:46354 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:37464 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:44462 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:33832 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:45030 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:49742 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:53098 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:53594 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:35288 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:38626 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     127.0.0.1:46642 - "GET /health HTTP/1.1" 200 OK
-api-1              | INFO:     Shutting down
-api-1              | INFO:     Waiting for application shutdown.
-api-1              | INFO:     Application shutdown complete.
-api-1              | INFO:     Finished server process [1]
 backup-worker-2-1  |   File "/service/app/db.py", line 7, in connect
 backup-worker-2-1  |     return psycopg.connect(settings.database_url, row_factory=dict_row)
 backup-worker-2-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -48,4 +23,34 @@ backup-worker-2-1  | - host: 'yb2', port: '5433', hostaddr: '172.20.0.2': connec
 backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
 backup-worker-2-1  | - host: 'yb3', port: '5433', hostaddr: '172.20.0.3': connection failed: connection to server at "172.20.0.3", port 5433 failed: Connection refused
 backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
-backup-worker-2-1  | 2026-12-15 10:22:40,338 INFO starting worker=worker-2 run=CWFB-NESSIBELI-RUN01
+backup-worker-2-1  | 2026-12-20 12:57:44,790 INFO starting worker=worker-2 run=CWFB-NESSIBELI-RUN01
+api-1              | 	Is the server running on that host and accepting TCP/IP connections?
+api-1              | - host: 'yb2', port: '5433', hostaddr: '172.20.0.2': connection failed: connection to server at "172.20.0.2", port 5433 failed: Connection refused
+api-1              | 	Is the server running on that host and accepting TCP/IP connections?
+api-1              | - host: 'yb3', port: '5433', hostaddr: '172.20.0.3': connection failed: connection to server at "172.20.0.3", port 5433 failed: Connection refused
+api-1              | 	Is the server running on that host and accepting TCP/IP connections?
+api-1              | 
+api-1              | ERROR:    Application startup failed. Exiting.
+api-1              | INFO:     Started server process [1]
+api-1              | INFO:     Waiting for application startup.
+api-1              | INFO:     Application startup complete.
+api-1              | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1              | INFO:     127.0.0.1:60338 - "GET /health HTTP/1.1" 200 OK
+api-1              | INFO:     127.0.0.1:60544 - "GET /health HTTP/1.1" 200 OK
+api-1              | INFO:     127.0.0.1:60398 - "GET /health HTTP/1.1" 200 OK
+api-1              | INFO:     172.20.0.1:34096 - "GET /health HTTP/1.1" 200 OK
+backup-worker-1-1  |   File "/service/app/db.py", line 7, in connect
+backup-worker-1-1  |     return psycopg.connect(settings.database_url, row_factory=dict_row)
+backup-worker-1-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backup-worker-1-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 125, in connect
+backup-worker-1-1  |     raise type(last_ex)("\n".join(lines)).with_traceback(None)
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.20.0.3", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | Multiple connection attempts failed. All failures were:
+backup-worker-1-1  | - host: 'yb1', port: '5433', hostaddr: '172.20.0.5': connection failed: connection to server at "172.20.0.5", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | - host: 'yb2', port: '5433', hostaddr: '172.20.0.2': connection failed: connection to server at "172.20.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | - host: 'yb3', port: '5433', hostaddr: '172.20.0.3': connection failed: connection to server at "172.20.0.3", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | 2026-12-20 12:57:44,842 INFO starting worker=worker-1 run=CWFB-NESSIBELI-RUN01
